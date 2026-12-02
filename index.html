@@ -457,6 +457,107 @@
           margin-top: 0.9rem;
         }
       }
+
+      html,
+      body {
+        max-width: 100%;
+        overflow-x: hidden;
+      }
+
+      .portfolio-theme img,
+      .portfolio-theme iframe,
+      .portfolio-theme video,
+      .portfolio-theme canvas {
+        max-width: 100%;
+      }
+
+      .portfolio-theme .container {
+        width: 100%;
+      }
+
+      @media (max-width: 767px) {
+        .portfolio-theme .container {
+          padding-inline: 1.25rem;
+        }
+
+        .portfolio-theme section {
+          padding-block: 4.5rem;
+        }
+
+        .portfolio-theme h2 {
+          font-size: clamp(1.75rem, 8vw, 2.5rem);
+          margin-bottom: 2.5rem;
+        }
+
+        .portfolio-theme #about .w-80 {
+          width: min(17rem, 100%);
+          height: auto;
+          aspect-ratio: 1;
+        }
+
+        .portfolio-theme #experience .flex.justify-between {
+          flex-direction: column;
+          gap: 0.35rem;
+        }
+
+        .portfolio-theme #contact .flex.items-center {
+          flex-wrap: wrap;
+        }
+
+        .portfolio-theme #contact a {
+          max-width: 100%;
+          overflow-wrap: anywhere;
+        }
+
+        .portfolio-theme #testimonialTrack {
+          width: 100%;
+        }
+
+        .portfolio-theme #testimonialPrev,
+        .portfolio-theme #testimonialNext {
+          z-index: 10;
+          width: 2.5rem;
+          height: 2.5rem;
+        }
+
+        .portfolio-theme #testimonialPrev {
+          left: 0.25rem;
+          transform: translateY(-50%);
+        }
+
+        .portfolio-theme #testimonialNext {
+          right: 0.25rem;
+          transform: translateY(-50%);
+        }
+
+        .portfolio-theme #testimonialTrack .rounded-2xl {
+          padding: 1.25rem;
+        }
+      }
+
+      @media (max-width: 360px) {
+        .portfolio-theme .container {
+          padding-inline: 1rem;
+        }
+
+        .portfolio-theme #about .grid.grid-cols-2 {
+          gap: 0.75rem;
+        }
+
+        .portfolio-theme #about .grid.grid-cols-2 > div {
+          padding: 0.75rem;
+        }
+
+        .portfolio-theme #skills .grid-cols-2,
+        .portfolio-theme #services .grid,
+        .portfolio-theme #portfolio .grid {
+          grid-template-columns: 1fr;
+        }
+
+        .portfolio-theme #testimonialTrack .flex.justify-between {
+          flex-direction: column;
+        }
+      }
     </style>
   </head>
   <body class="bg-dark-bg text-gray-200 aurora-bg portfolio-theme">
