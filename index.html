@@ -1,44 +1,25 @@
 <!doctype html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-    <title>Cleantho Beltrão | Desenvolvedor Full Stack</title>
-    <link rel="icon" href="assets/img/monitor.png" type="image/png" />
-    <meta
-      name="description"
-      content="Portfólio de Cleantho Beltrão — Desenvolvedor Full Stack com React, Node.js, TypeScript, Python, automações e análise de dados."
-    />
-
-    <meta
-      property="og:title"
-      content="Cleantho Beltrão | Desenvolvedor Full Stack"
-    />
-    <meta
-      property="og:description"
-      content="Projetos reais em React, Node.js, TypeScript, Python, automações e análise de dados."
-    />
-    <meta property="og:type" content="website" />
-    <meta name="author" content="Cleantho Beltrão" />
-
-    <!-- Tailwind CSS via CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- Font Awesome for icons -->
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-
-    <!-- Custom Tailwind Config -->
-    <script>
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="ie=edge" http-equiv="X-UA-Compatible"/>
+<title>Cleantho Beltrão | Desenvolvedor Full Stack</title>
+<link href="assets/img/monitor.png" rel="icon" type="image/png"/>
+<meta content="Portfólio de Cleantho Beltrão — Desenvolvedor Full Stack com React, Node.js, TypeScript, Python, automações e análise de dados." name="description"/>
+<meta content="Cleantho Beltrão | Desenvolvedor Full Stack" property="og:title"/>
+<meta content="Projetos reais em React, Node.js, TypeScript, Python, automações e análise de dados." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="Cleantho Beltrão" name="author"/>
+<!-- Tailwind CSS via CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Font Awesome for icons -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Custom Tailwind Config -->
+<script>
       tailwind.config = {
         theme: {
           extend: {
@@ -92,8 +73,7 @@
         },
       };
     </script>
-
-    <style>
+<style>
       /* Aurora gradient background */
       .aurora-bg {
         background: linear-gradient(-45deg, #0a0e1a, #1a0033, #002244, #001a33);
@@ -558,1623 +538,1141 @@
           flex-direction: column;
         }
       }
-    </style>
-  </head>
-  <body class="bg-dark-bg text-gray-200 aurora-bg portfolio-theme">
-    <!-- Aurora overlay effect -->
-    <div class="aurora-overlay"></div>
-
-    <!-- Navigation -->
-    <nav
-      class="fixed top-0 w-full bg-dark-bg/90 backdrop-blur-md border-b border-dark-border z-50"
-    >
-      <div class="container mx-auto px-6 py-3">
-        <!-- Header -->
-        <div class="flex items-center justify-between">
-          <a href="#home" class="site-mark" aria-label="Cleantho Beltrão">
+    
+      /* Unified project cards */
+      .portfolio-theme #portfolio .portfolio-project-card {
+        min-width: 0; height: 100%; display: flex; flex-direction: column;
+        border: 1px solid var(--line); background: var(--card);
+        box-shadow: 0 8px 24px rgba(36, 48, 68, 0.08);
+        transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+      }
+      .portfolio-theme #portfolio .portfolio-project-card:hover {
+        border-color: var(--coral); transform: translateY(-4px);
+        box-shadow: 0 16px 32px rgba(230, 106, 78, 0.16);
+      }
+      .portfolio-theme #portfolio .portfolio-project-media {
+        width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #111827;
+      }
+      .portfolio-theme #portfolio .portfolio-project-media iframe,
+      .portfolio-theme #portfolio .portfolio-project-media img {
+        display: block; width: 100%; height: 100%; object-fit: cover;
+      }
+      .portfolio-theme #portfolio .portfolio-project-content {
+        display: flex; flex: 1 1 auto; flex-direction: column; min-width: 0;
+      }
+      .portfolio-theme #portfolio .portfolio-project-content h3 {
+        line-height: 1.35; overflow-wrap: anywhere;
+      }
+      .portfolio-theme #portfolio .portfolio-project-description {
+        flex: 1 0 auto; line-height: 1.65; overflow-wrap: anywhere;
+      }
+      .portfolio-theme #portfolio .portfolio-project-actions {
+        margin-top: auto; padding-top: 1rem; align-items: center;
+      }
+      .portfolio-theme #portfolio .portfolio-project-card a { overflow-wrap: anywhere; }
+      @media (max-width: 639px) {
+        .portfolio-theme #portfolio .portfolio-project-content { padding: 1.15rem; }
+        .portfolio-theme #portfolio .portfolio-project-content h3 { font-size: 1.1rem; }
+        .portfolio-theme #portfolio .portfolio-project-description { font-size: .925rem; }
+      }
+</style>
+</head>
+<body class="bg-dark-bg text-gray-200 aurora-bg portfolio-theme">
+<!-- Aurora overlay effect -->
+<div class="aurora-overlay"></div>
+<!-- Navigation -->
+<nav class="fixed top-0 w-full bg-dark-bg/90 backdrop-blur-md border-b border-dark-border z-50">
+<div class="container mx-auto px-6 py-3">
+<!-- Header -->
+<div class="flex items-center justify-between">
+<a aria-label="Cleantho Beltrão" class="site-mark" href="#home">
             CB<span>/</span>
-          </a>
-
-          <!-- Menu desktop centralizado -->
-          <div class="flex-1 hidden md:flex justify-center">
-            <ul class="flex space-x-8">
-              <li>
-                <a href="#home" class="hover:text-aurora-green transition"
-                  >Início</a
-                >
-              </li>
-              <li>
-                <a href="#skills" class="hover:text-aurora-green transition"
-                  >Habilidades</a
-                >
-              </li>
-              <li>
-                <a href="#experience" class="hover:text-aurora-green transition"
-                  >Experiência</a
-                >
-              </li>
-              <li>
-                <a href="#services" class="hover:text-aurora-green transition"
-                  >Serviços</a
-                >
-              </li>
-              <li>
-                <a href="#portfolio" class="hover:text-aurora-green transition"
-                  >Portfólio</a
-                >
-              </li>
-              <li>
-                <a href="#contact" class="hover:text-aurora-green transition"
-                  >Contato</a
-                >
-              </li>
-            </ul>
-          </div>
-
-          <!-- Botão mobile -->
-          <button
-            class="md:hidden p-2"
-            type="button"
-            aria-label="Abrir menu"
-            onclick="toggleMobileMenu()"
-          >
-            <i class="fas fa-bars text-xl"></i>
-          </button>
-        </div>
-
-        <!-- Mobile menu -->
-        <div
-          id="mobileMenu"
-          class="hidden md:hidden mt-4 max-h-[calc(100vh-5rem)] overflow-y-auto pb-2"
-        >
-          <a href="#home" class="block py-3 leading-6 hover:text-aurora-green"
-            >Início</a
-          >
-          <a href="#skills" class="block py-3 leading-6 hover:text-aurora-green"
-            >Habilidades</a
-          >
-          <a
-            href="#experience"
-            class="block py-3 leading-6 hover:text-aurora-green"
-            >Experiência</a
-          >
-          <a
-            href="#services"
-            class="block py-3 leading-6 hover:text-aurora-green"
-            >Serviços</a
-          >
-          <a
-            href="#portfolio"
-            class="block py-3 leading-6 hover:text-aurora-green"
-            >Portfólio</a
-          >
-          <a
-            href="#contact"
-            class="block py-3 leading-6 hover:text-aurora-green"
-            >Contato</a
-          >
-        </div>
-      </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <section
-      id="home"
-      class="min-h-screen flex items-center justify-center pt-20 relative"
-    >
-      <div class="container mx-auto px-6 text-center z-10">
-        <div class="animate-slide-up">
-          <p class="hero-kicker">Full Stack Developer · Dados · Automação</p>
-          <h1 class="text-5xl md:text-7xl font-bold mb-4">
+</a>
+<!-- Menu desktop centralizado -->
+<div class="flex-1 hidden md:flex justify-center">
+<ul class="flex space-x-8">
+<li>
+<a class="hover:text-aurora-green transition" href="#home">Início</a>
+</li>
+<li>
+<a class="hover:text-aurora-green transition" href="#skills">Habilidades</a>
+</li>
+<li>
+<a class="hover:text-aurora-green transition" href="#experience">Experiência</a>
+</li>
+<li>
+<a class="hover:text-aurora-green transition" href="#services">Serviços</a>
+</li>
+<li>
+<a class="hover:text-aurora-green transition" href="#portfolio">Portfólio</a>
+</li>
+<li>
+<a class="hover:text-aurora-green transition" href="#contact">Contato</a>
+</li>
+</ul>
+</div>
+<!-- Botão mobile -->
+<button aria-label="Abrir menu" class="md:hidden p-2" onclick="toggleMobileMenu()" type="button">
+<i class="fas fa-bars text-xl"></i>
+</button>
+</div>
+<!-- Mobile menu -->
+<div class="hidden md:hidden mt-4 max-h-[calc(100vh-5rem)] overflow-y-auto pb-2" id="mobileMenu">
+<a class="block py-3 leading-6 hover:text-aurora-green" href="#home">Início</a>
+<a class="block py-3 leading-6 hover:text-aurora-green" href="#skills">Habilidades</a>
+<a class="block py-3 leading-6 hover:text-aurora-green" href="#experience">Experiência</a>
+<a class="block py-3 leading-6 hover:text-aurora-green" href="#services">Serviços</a>
+<a class="block py-3 leading-6 hover:text-aurora-green" href="#portfolio">Portfólio</a>
+<a class="block py-3 leading-6 hover:text-aurora-green" href="#contact">Contato</a>
+</div>
+</div>
+</nav>
+<!-- Hero Section -->
+<section class="min-h-screen flex items-center justify-center pt-20 relative" id="home">
+<div class="container mx-auto px-6 text-center z-10">
+<div class="animate-slide-up">
+<p class="hero-kicker">Full Stack Developer · Dados · Automação</p>
+<h1 class="text-5xl md:text-7xl font-bold mb-4">
             Olá, sou <span class="gradient-text">Cleantho Beltrão</span>
-          </h1>
-          <p class="text-xl md:text-2xl text-gray-400 mb-8">
+</h1>
+<p class="text-xl md:text-2xl text-gray-400 mb-8">
             Desenvolvedor Full Stack | React | Node.js | TypeScript
           </p>
-          <p class="text-lg text-gray-500 max-w-2xl mx-auto mb-12">
+<p class="text-lg text-gray-500 max-w-2xl mx-auto mb-12">
             Desenvolvo aplicações web, APIs REST e integrações completas,
             combinando desenvolvimento seguro com Python, SQL e automações para
             transformar problemas de negócio em soluções eficientes.
           </p>
-          <div class="flex flex-col sm:flex-row gap-4 justify-center">
-            <a
-              href="#portfolio"
-              class="px-8 py-3 bg-gradient-to-r from-aurora-green to-aurora-blue rounded-full text-dark-bg font-semibold hover:shadow-lg hover:shadow-aurora-green/50 transition transform hover:scale-105"
-            >
+<div class="flex flex-col sm:flex-row gap-4 justify-center">
+<a class="px-8 py-3 bg-gradient-to-r from-aurora-green to-aurora-blue rounded-full text-dark-bg font-semibold hover:shadow-lg hover:shadow-aurora-green/50 transition transform hover:scale-105" href="#portfolio">
               Veja meu trabalho
             </a>
-          </div>
-          <div class="mt-12 flex justify-center space-x-6">
-            <a
-              href="https://github.com/cleanthob"
-              class="text-2xl hover:text-aurora-green transition"
-              target="_blank"
-              ><i class="fab fa-github"></i
-            ></a>
-            <a
-              href="https://www.linkedin.com/in/cleantho-beltrao/"
-              class="text-2xl hover:text-aurora-blue transition"
-              target="_blank"
-              ><i class="fab fa-linkedin"></i
-            ></a>
-          </div>
-        </div>
-      </div>
-      <!-- Animated particles -->
-      <div class="absolute inset-0 overflow-hidden pointer-events-none">
-        <div
-          class="absolute w-2 h-2 bg-aurora-green rounded-full animate-float"
-          style="top: 20%; left: 10%"
-        ></div>
-        <div
-          class="absolute w-2 h-2 bg-aurora-blue rounded-full animate-float"
-          style="top: 60%; left: 80%; animation-delay: 1s"
-        ></div>
-        <div
-          class="absolute w-2 h-2 bg-aurora-purple rounded-full animate-float"
-          style="top: 40%; left: 60%; animation-delay: 2s"
-        ></div>
-        <div
-          class="absolute w-2 h-2 bg-aurora-pink rounded-full animate-float"
-          style="top: 80%; left: 30%; animation-delay: 3s"
-        ></div>
-      </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="py-20 relative">
-      <div class="container mx-auto px-6">
-        <h2 class="text-4xl font-bold text-center mb-12 gradient-text">
+</div>
+<div class="mt-12 flex justify-center space-x-6">
+<a class="text-2xl hover:text-aurora-green transition" href="https://github.com/cleanthob" target="_blank"><i class="fab fa-github"></i></a>
+<a class="text-2xl hover:text-aurora-blue transition" href="https://www.linkedin.com/in/cleantho-beltrao/" target="_blank"><i class="fab fa-linkedin"></i></a>
+</div>
+</div>
+</div>
+<!-- Animated particles -->
+<div class="absolute inset-0 overflow-hidden pointer-events-none">
+<div class="absolute w-2 h-2 bg-aurora-green rounded-full animate-float" style="top: 20%; left: 10%"></div>
+<div class="absolute w-2 h-2 bg-aurora-blue rounded-full animate-float" style="top: 60%; left: 80%; animation-delay: 1s"></div>
+<div class="absolute w-2 h-2 bg-aurora-purple rounded-full animate-float" style="top: 40%; left: 60%; animation-delay: 2s"></div>
+<div class="absolute w-2 h-2 bg-aurora-pink rounded-full animate-float" style="top: 80%; left: 30%; animation-delay: 3s"></div>
+</div>
+</section>
+<!-- About Section -->
+<section class="py-20 relative" id="about">
+<div class="container mx-auto px-6">
+<h2 class="text-4xl font-bold text-center mb-12 gradient-text">
           Sobre mim
         </h2>
-        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
-          <div class="space-y-6">
-            <p class="text-gray-400 leading-relaxed">
+<div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+<div class="space-y-6">
+<p class="text-gray-400 leading-relaxed">
               Sou desenvolvedor Full Stack com foco em React, Node.js,
               TypeScript e JavaScript. Crio interfaces, APIs REST, integrações e
               sistemas completos com atenção à experiência do usuário e à
               qualidade do código.
             </p>
-            <p class="text-gray-400 leading-relaxed">
+<p class="text-gray-400 leading-relaxed">
               Meu background em Segurança da Informação contribui para soluções
               mais seguras, enquanto a experiência com Python, SQL, automações,
               Power BI e Looker Studio amplia minha capacidade de organizar
               dados e otimizar processos.
             </p>
-            <div class="grid grid-cols-2 gap-4 pt-4">
-              <div
-                class="bg-dark-card p-4 rounded-lg border border-dark-border"
-              >
-                <div class="text-3xl font-bold text-aurora-green">3+</div>
-                <div class="text-sm text-gray-400">Projetos Full Stack</div>
-              </div>
-              <div
-                class="bg-dark-card p-4 rounded-lg border border-dark-border"
-              >
-                <div class="text-3xl font-bold text-aurora-blue">15+</div>
-                <div class="text-sm text-gray-400">Soluções criadas</div>
-              </div>
-              <div
-                class="bg-dark-card p-4 rounded-lg border border-dark-border"
-              >
-                <div class="text-3xl font-bold text-aurora-purple">40%</div>
-                <div class="text-sm text-gray-400">Menos tarefas manuais</div>
-              </div>
-              <div
-                class="bg-dark-card p-4 rounded-lg border border-dark-border"
-              >
-                <div class="text-3xl font-bold text-aurora-pink">10h</div>
-                <div class="text-sm text-gray-400">Economizadas por mês</div>
-              </div>
-            </div>
-          </div>
-          <div class="relative">
-            <div
-              class="w-80 h-80 mx-auto rounded-full bg-gradient-to-br from-aurora-green via-aurora-blue to-aurora-purple p-1"
-            >
-              <div
-                class="w-full h-full rounded-full bg-dark-bg flex items-center justify-center overflow-hidden"
-              >
-                <img
-                  src="assets/img/user-image.jpg"
-                  alt="Foto de perfil"
-                  class="w-full h-full object-cover rounded-full"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Experience Section -->
-    <section id="experience" class="py-20 bg-dark-card/30">
-      <div class="container mx-auto px-6">
-        <h2 class="text-4xl font-bold text-center mb-12 gradient-text">
+<div class="grid grid-cols-2 gap-4 pt-4">
+<div class="bg-dark-card p-4 rounded-lg border border-dark-border">
+<div class="text-3xl font-bold text-aurora-green">3+</div>
+<div class="text-sm text-gray-400">Projetos Full Stack</div>
+</div>
+<div class="bg-dark-card p-4 rounded-lg border border-dark-border">
+<div class="text-3xl font-bold text-aurora-blue">15+</div>
+<div class="text-sm text-gray-400">Soluções criadas</div>
+</div>
+<div class="bg-dark-card p-4 rounded-lg border border-dark-border">
+<div class="text-3xl font-bold text-aurora-purple">40%</div>
+<div class="text-sm text-gray-400">Menos tarefas manuais</div>
+</div>
+<div class="bg-dark-card p-4 rounded-lg border border-dark-border">
+<div class="text-3xl font-bold text-aurora-pink">10h</div>
+<div class="text-sm text-gray-400">Economizadas por mês</div>
+</div>
+</div>
+</div>
+<div class="relative">
+<div class="w-80 h-80 mx-auto rounded-full bg-gradient-to-br from-aurora-green via-aurora-blue to-aurora-purple p-1">
+<div class="w-full h-full rounded-full bg-dark-bg flex items-center justify-center overflow-hidden">
+<img alt="Foto de perfil" class="w-full h-full object-cover rounded-full" src="assets/img/user-image.jpg"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Experience Section -->
+<section class="py-20 bg-dark-card/30" id="experience">
+<div class="container mx-auto px-6">
+<h2 class="text-4xl font-bold text-center mb-12 gradient-text">
           Experiências
         </h2>
-        <div class="max-w-4xl mx-auto space-y-8">
-          <div class="relative pl-8 border-l-2 border-aurora-green">
-            <div
-              class="absolute -left-2 top-0 w-4 h-4 bg-aurora-green rounded-full"
-            ></div>
-            <div class="bg-dark-card p-6 rounded-lg card-hover">
-              <div class="flex justify-between items-start mb-2">
-                <h3 class="text-xl font-semibold text-aurora-green">
+<div class="max-w-4xl mx-auto space-y-8">
+<div class="relative pl-8 border-l-2 border-aurora-green">
+<div class="absolute -left-2 top-0 w-4 h-4 bg-aurora-green rounded-full"></div>
+<div class="bg-dark-card p-6 rounded-lg card-hover">
+<div class="flex justify-between items-start mb-2">
+<h3 class="text-xl font-semibold text-aurora-green">
                   Desenvolvedor de Soluções em Tecnologia
                 </h3>
-                <span class="text-sm text-gray-400">2025 - Atual</span>
-              </div>
-              <p class="text-gray-300 font-medium mb-3">Freelancer</p>
-              <ul class="text-gray-400 space-y-2 list-disc list-inside">
-                <li>
+<span class="text-sm text-gray-400">2025 - Atual</span>
+</div>
+<p class="text-gray-300 font-medium mb-3">Freelancer</p>
+<ul class="text-gray-400 space-y-2 list-disc list-inside">
+<li>
                   Desenvolvimento de aplicações web e APIs REST com React,
                   Node.js e TypeScript.
                 </li>
-                <li>
+<li>
                   Criação de integrações com bancos de dados, APIs e serviços
                   externos, com mais de 15 funcionalidades entregues.
                 </li>
-                <li>
+<li>
                   Automação de processos com Python, reduzindo tarefas manuais
                   em até 40% e economizando aproximadamente 10 horas mensais.
                 </li>
-                <li>
+<li>
                   Aplicação de autenticação JWT, Prisma ORM, PostgreSQL e
                   práticas de desenvolvimento seguro.
                 </li>
-                <li>
+<li>
                   Otimização de fluxos recorrentes, com ganhos de produtividade
                   de até 30%.
                 </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section id="skills" class="py-20">
-      <div class="container mx-auto px-6">
-        <h2 class="text-4xl font-bold text-center mb-12 gradient-text">
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Skills Section -->
+<section class="py-20" id="skills">
+<div class="container mx-auto px-6">
+<h2 class="text-4xl font-bold text-center mb-12 gradient-text">
           Skills Técnicas
         </h2>
-
-        <div class="space-y-8">
-          <div class="skills-group">
-            <h3 class="skills-title text-xl font-semibold text-aurora-purple">
+<div class="space-y-8">
+<div class="skills-group">
+<h3 class="skills-title text-xl font-semibold text-aurora-purple">
               Frontend
             </h3>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-              <div class="bg-dark-card p-4 rounded-lg text-center card-hover">
-                <i class="fab fa-react text-2xl mb-2 text-aurora-green"></i>
-                <p>React</p>
-              </div>
-              <div class="bg-dark-card p-4 rounded-lg text-center card-hover">
-                <span class="tech-mark text-aurora-blue">TS</span>
-                <p>TypeScript</p>
-              </div>
-              <div class="bg-dark-card p-4 rounded-lg text-center card-hover">
-                <i class="fab fa-html5 text-2xl mb-2 text-aurora-purple"></i>
-                <p>HTML5 / CSS3</p>
-              </div>
-              <div class="bg-dark-card p-4 rounded-lg text-center card-hover">
-                <span class="tech-mark text-aurora-pink">TW</span>
-                <p>Tailwind CSS</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="skills-group">
-            <h3 class="skills-title text-xl font-semibold text-aurora-purple">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<div class="bg-dark-card p-4 rounded-lg text-center card-hover">
+<i class="fab fa-react text-2xl mb-2 text-aurora-green"></i>
+<p>React</p>
+</div>
+<div class="bg-dark-card p-4 rounded-lg text-center card-hover">
+<span class="tech-mark text-aurora-blue">TS</span>
+<p>TypeScript</p>
+</div>
+<div class="bg-dark-card p-4 rounded-lg text-center card-hover">
+<i class="fab fa-html5 text-2xl mb-2 text-aurora-purple"></i>
+<p>HTML5 / CSS3</p>
+</div>
+<div class="bg-dark-card p-4 rounded-lg text-center card-hover">
+<span class="tech-mark text-aurora-pink">TW</span>
+<p>Tailwind CSS</p>
+</div>
+</div>
+</div>
+<div class="skills-group">
+<h3 class="skills-title text-xl font-semibold text-aurora-purple">
               Backend e Dados
             </h3>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-              <div class="bg-dark-card p-4 rounded-lg text-center card-hover">
-                <i class="fab fa-node-js text-2xl mb-2 text-aurora-green"></i>
-                <p>Node.js</p>
-              </div>
-              <div class="bg-dark-card p-4 rounded-lg text-center card-hover">
-                <i
-                  class="fas fa-layer-group text-2xl mb-2 text-aurora-blue"
-                ></i>
-                <p>NestJS / Express</p>
-              </div>
-              <div class="bg-dark-card p-4 rounded-lg text-center card-hover">
-                <i class="fas fa-database text-2xl mb-2 text-aurora-purple"></i>
-                <p>PostgreSQL / Prisma</p>
-              </div>
-              <div class="bg-dark-card p-4 rounded-lg text-center card-hover">
-                <i class="fas fa-plug text-2xl mb-2 text-aurora-pink"></i>
-                <p>APIs REST / JWT</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="skills-group">
-            <h3 class="skills-title text-xl font-semibold text-aurora-purple">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<div class="bg-dark-card p-4 rounded-lg text-center card-hover">
+<i class="fab fa-node-js text-2xl mb-2 text-aurora-green"></i>
+<p>Node.js</p>
+</div>
+<div class="bg-dark-card p-4 rounded-lg text-center card-hover">
+<i class="fas fa-layer-group text-2xl mb-2 text-aurora-blue"></i>
+<p>NestJS / Express</p>
+</div>
+<div class="bg-dark-card p-4 rounded-lg text-center card-hover">
+<i class="fas fa-database text-2xl mb-2 text-aurora-purple"></i>
+<p>PostgreSQL / Prisma</p>
+</div>
+<div class="bg-dark-card p-4 rounded-lg text-center card-hover">
+<i class="fas fa-plug text-2xl mb-2 text-aurora-pink"></i>
+<p>APIs REST / JWT</p>
+</div>
+</div>
+</div>
+<div class="skills-group">
+<h3 class="skills-title text-xl font-semibold text-aurora-purple">
               Python, Automação e Ferramentas
             </h3>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-              <div class="bg-dark-card p-4 rounded-lg text-center card-hover">
-                <i class="fab fa-python text-2xl mb-2 text-aurora-green"></i>
-                <p>Python / Selenium</p>
-              </div>
-              <div class="bg-dark-card p-4 rounded-lg text-center card-hover">
-                <i class="fas fa-chart-pie text-2xl mb-2 text-aurora-blue"></i>
-                <p>Power BI / SQL</p>
-              </div>
-              <div class="bg-dark-card p-4 rounded-lg text-center card-hover">
-                <i class="fab fa-docker text-2xl mb-2 text-aurora-purple"></i>
-                <p>Docker / Git</p>
-              </div>
-              <div class="bg-dark-card p-4 rounded-lg text-center card-hover">
-                <i class="fas fa-fire text-2xl mb-2 text-aurora-pink"></i>
-                <p>Firebase / Vercel</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Services Section -->
-    <section id="services" class="py-20 bg-dark-card/30">
-      <div class="container mx-auto px-6">
-        <h2 class="text-4xl font-bold text-center mb-12 gradient-text">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<div class="bg-dark-card p-4 rounded-lg text-center card-hover">
+<i class="fab fa-python text-2xl mb-2 text-aurora-green"></i>
+<p>Python / Selenium</p>
+</div>
+<div class="bg-dark-card p-4 rounded-lg text-center card-hover">
+<i class="fas fa-chart-pie text-2xl mb-2 text-aurora-blue"></i>
+<p>Power BI / SQL</p>
+</div>
+<div class="bg-dark-card p-4 rounded-lg text-center card-hover">
+<i class="fab fa-docker text-2xl mb-2 text-aurora-purple"></i>
+<p>Docker / Git</p>
+</div>
+<div class="bg-dark-card p-4 rounded-lg text-center card-hover">
+<i class="fas fa-fire text-2xl mb-2 text-aurora-pink"></i>
+<p>Firebase / Vercel</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Services Section -->
+<section class="py-20 bg-dark-card/30" id="services">
+<div class="container mx-auto px-6">
+<h2 class="text-4xl font-bold text-center mb-12 gradient-text">
           Serviços
         </h2>
-        <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-8">
-          <div class="bg-dark-card p-6 rounded-lg card-hover text-center">
-            <div
-              class="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-aurora-green to-aurora-blue flex items-center justify-center"
-            >
-              <i class="fas fa-chart-line text-2xl text-dark-bg"></i>
-            </div>
-            <h3 class="text-xl font-semibold mb-3">Aplicações Full Stack</h3>
-            <p class="text-gray-400">
+<div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-8">
+<div class="bg-dark-card p-6 rounded-lg card-hover text-center">
+<div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-aurora-green to-aurora-blue flex items-center justify-center">
+<i class="fas fa-chart-line text-2xl text-dark-bg"></i>
+</div>
+<h3 class="text-xl font-semibold mb-3">Aplicações Full Stack</h3>
+<p class="text-gray-400">
               Desenvolvimento de interfaces com React e APIs com Node.js,
               TypeScript, autenticação, bancos de dados e integrações.
             </p>
-          </div>
-
-          <div class="bg-dark-card p-6 rounded-lg card-hover text-center">
-            <div
-              class="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-aurora-blue to-aurora-purple flex items-center justify-center"
-            >
-              <i class="fas fa-robot text-2xl text-dark-bg"></i>
-            </div>
-            <h3 class="text-xl font-semibold mb-3">APIs e Integrações</h3>
-            <p class="text-gray-400">
+</div>
+<div class="bg-dark-card p-6 rounded-lg card-hover text-center">
+<div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-aurora-blue to-aurora-purple flex items-center justify-center">
+<i class="fas fa-robot text-2xl text-dark-bg"></i>
+</div>
+<h3 class="text-xl font-semibold mb-3">APIs e Integrações</h3>
+<p class="text-gray-400">
               Soluções com NestJS, Express, Prisma, PostgreSQL, JWT, Firebase e
               serviços externos para conectar operações de ponta a ponta.
             </p>
-          </div>
-
-          <div class="bg-dark-card p-6 rounded-lg card-hover text-center">
-            <div
-              class="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-aurora-green to-aurora-purple flex items-center justify-center"
-            >
-              <i class="fas fa-laptop-code text-2xl text-dark-bg"></i>
-            </div>
-            <h3 class="text-xl font-semibold mb-3">
+</div>
+<div class="bg-dark-card p-6 rounded-lg card-hover text-center">
+<div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-aurora-green to-aurora-purple flex items-center justify-center">
+<i class="fas fa-laptop-code text-2xl text-dark-bg"></i>
+</div>
+<h3 class="text-xl font-semibold mb-3">
               Python, Dados e Automação
             </h3>
-            <p class="text-gray-400">
+<p class="text-gray-400">
               Automação de processos, manipulação de dados, web scraping,
               dashboards em Power BI e SQL para reduzir trabalho manual e gerar
               insights.
             </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Testimonials / Prova Social -->
-    <section id="testimonials" class="py-20 relative overflow-hidden">
-      <div class="container mx-auto px-6">
-        <!-- Título -->
-        <div class="text-center mb-12">
-          <h2 class="text-4xl md:text-5xl font-bold gradient-text">
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonials / Prova Social -->
+<section class="py-20 relative overflow-hidden" id="testimonials">
+<div class="container mx-auto px-6">
+<!-- Título -->
+<div class="text-center mb-12">
+<h2 class="text-4xl md:text-5xl font-bold gradient-text">
             O que dizem sobre meu trabalho
           </h2>
-
-          <p class="mt-4 max-w-2xl mx-auto text-gray-400">
+<p class="mt-4 max-w-2xl mx-auto text-gray-400">
             Mais do que entregar soluções, meu objetivo é entender o problema,
             simplificar processos e gerar resultados.
           </p>
-        </div>
-
-        <!-- Carrossel -->
-        <div class="max-w-4xl mx-auto relative">
-          <!-- Área dos depoimentos -->
-          <div id="testimonialCarousel" class="overflow-hidden rounded-2xl">
-            <div
-              id="testimonialTrack"
-              class="flex transition-transform duration-500 ease-in-out"
-            >
-              <!-- Depoimento 1 -->
-              <div class="min-w-full px-2">
-                <div
-                  class="bg-dark-card border border-dark-border rounded-2xl p-8 md:p-12 shadow-xl shadow-black/20 hover:border-aurora-green/40 transition"
-                >
-                  <div class="flex justify-between items-start mb-6">
-                    <div class="flex gap-1 text-yellow-400 text-lg">★★★★★</div>
-
-                    <i
-                      class="fas fa-quote-right text-3xl text-aurora-green/20"
-                    ></i>
-                  </div>
-
-                  <p
-                    class="text-lg md:text-xl text-gray-300 leading-relaxed mb-8"
-                  >
+</div>
+<!-- Carrossel -->
+<div class="max-w-4xl mx-auto relative">
+<!-- Área dos depoimentos -->
+<div class="overflow-hidden rounded-2xl" id="testimonialCarousel">
+<div class="flex transition-transform duration-500 ease-in-out" id="testimonialTrack">
+<!-- Depoimento 1 -->
+<div class="min-w-full px-2">
+<div class="bg-dark-card border border-dark-border rounded-2xl p-8 md:p-12 shadow-xl shadow-black/20 hover:border-aurora-green/40 transition">
+<div class="flex justify-between items-start mb-6">
+<div class="flex gap-1 text-yellow-400 text-lg">★★★★★</div>
+<i class="fas fa-quote-right text-3xl text-aurora-green/20"></i>
+</div>
+<p class="text-lg md:text-xl text-gray-300 leading-relaxed mb-8">
                     “Mais do que o serviço bem executado, foi a consultoria
                     prestada, muitas vezes com ensinamentos para fazer mudanças
                     quando necessário.”
                   </p>
-
-                  <div class="flex items-center gap-4">
-                    <div
-                      class="w-12 h-12 rounded-full bg-gradient-to-br from-aurora-green to-aurora-blue flex items-center justify-center text-dark-bg font-bold"
-                    >
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-gradient-to-br from-aurora-green to-aurora-blue flex items-center justify-center text-dark-bg font-bold">
                       RM
                     </div>
-
-                    <div>
-                      <h3 class="font-semibold text-white">Ricardo Martins</h3>
-
-                      <p class="text-sm text-gray-500">Empresário</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Depoimento 2 -->
-              <div class="min-w-full px-2">
-                <div
-                  class="bg-dark-card border border-dark-border rounded-2xl p-8 md:p-12 shadow-xl shadow-black/20 hover:border-aurora-blue/40 transition"
-                >
-                  <div class="flex justify-between items-start mb-6">
-                    <div class="flex gap-1 text-yellow-400 text-lg">★★★★★</div>
-
-                    <i
-                      class="fas fa-quote-right text-3xl text-aurora-blue/20"
-                    ></i>
-                  </div>
-
-                  <p
-                    class="text-lg md:text-xl text-gray-300 leading-relaxed mb-8"
-                  >
+<div>
+<h3 class="font-semibold text-white">Ricardo Martins</h3>
+<p class="text-sm text-gray-500">Empresário</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Depoimento 2 -->
+<div class="min-w-full px-2">
+<div class="bg-dark-card border border-dark-border rounded-2xl p-8 md:p-12 shadow-xl shadow-black/20 hover:border-aurora-blue/40 transition">
+<div class="flex justify-between items-start mb-6">
+<div class="flex gap-1 text-yellow-400 text-lg">★★★★★</div>
+<i class="fas fa-quote-right text-3xl text-aurora-blue/20"></i>
+</div>
+<p class="text-lg md:text-xl text-gray-300 leading-relaxed mb-8">
                     “Paciente, ajuda além do combinado e é um profissional
                     dedicado à resolução de problemas. Sempre buscou entender o
                     que realmente precisávamos.”
                   </p>
-
-                  <div class="flex items-center gap-4">
-                    <div
-                      class="w-12 h-12 rounded-full bg-gradient-to-br from-aurora-blue to-aurora-purple flex items-center justify-center text-white font-bold"
-                    >
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-gradient-to-br from-aurora-blue to-aurora-purple flex items-center justify-center text-white font-bold">
                       AF
                     </div>
-
-                    <div>
-                      <h3 class="font-semibold text-white">Amanda Ferreira</h3>
-
-                      <p class="text-sm text-gray-500">Gestora de negócios</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Depoimento 3 -->
-              <div class="min-w-full px-2">
-                <div
-                  class="bg-dark-card border border-dark-border rounded-2xl p-8 md:p-12 shadow-xl shadow-black/20 hover:border-aurora-purple/40 transition"
-                >
-                  <div class="flex justify-between items-start mb-6">
-                    <div class="flex gap-1 text-yellow-400 text-lg">★★★★★</div>
-
-                    <i
-                      class="fas fa-quote-right text-3xl text-aurora-purple/20"
-                    ></i>
-                  </div>
-
-                  <p
-                    class="text-lg md:text-xl text-gray-300 leading-relaxed mb-8"
-                  >
+<div>
+<h3 class="font-semibold text-white">Amanda Ferreira</h3>
+<p class="text-sm text-gray-500">Gestora de negócios</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Depoimento 3 -->
+<div class="min-w-full px-2">
+<div class="bg-dark-card border border-dark-border rounded-2xl p-8 md:p-12 shadow-xl shadow-black/20 hover:border-aurora-purple/40 transition">
+<div class="flex justify-between items-start mb-6">
+<div class="flex gap-1 text-yellow-400 text-lg">★★★★★</div>
+<i class="fas fa-quote-right text-3xl text-aurora-purple/20"></i>
+</div>
+<p class="text-lg md:text-xl text-gray-300 leading-relaxed mb-8">
                     “Recomendo muito. Entendeu minha demanda e resolveu
                     rapidamente. Nota 10 pela agilidade e pela qualidade da
                     solução.”
                   </p>
-
-                  <div class="flex items-center gap-4">
-                    <div
-                      class="w-12 h-12 rounded-full bg-gradient-to-br from-aurora-purple to-aurora-pink flex items-center justify-center text-white font-bold"
-                    >
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-gradient-to-br from-aurora-purple to-aurora-pink flex items-center justify-center text-white font-bold">
                       TS
                     </div>
-
-                    <div>
-                      <h3 class="font-semibold text-white">Thiago Souza</h3>
-
-                      <p class="text-sm text-gray-500">Diretor comercial</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Depoimento 4 -->
-              <div class="min-w-full px-2">
-                <div
-                  class="bg-dark-card border border-dark-border rounded-2xl p-8 md:p-12 shadow-xl shadow-black/20 hover:border-aurora-pink/40 transition"
-                >
-                  <div class="flex justify-between items-start mb-6">
-                    <div class="flex gap-1 text-yellow-400 text-lg">★★★★★</div>
-
-                    <i
-                      class="fas fa-quote-right text-3xl text-aurora-pink/20"
-                    ></i>
-                  </div>
-
-                  <p
-                    class="text-lg md:text-xl text-gray-300 leading-relaxed mb-8"
-                  >
+<div>
+<h3 class="font-semibold text-white">Thiago Souza</h3>
+<p class="text-sm text-gray-500">Diretor comercial</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Depoimento 4 -->
+<div class="min-w-full px-2">
+<div class="bg-dark-card border border-dark-border rounded-2xl p-8 md:p-12 shadow-xl shadow-black/20 hover:border-aurora-pink/40 transition">
+<div class="flex justify-between items-start mb-6">
+<div class="flex gap-1 text-yellow-400 text-lg">★★★★★</div>
+<i class="fas fa-quote-right text-3xl text-aurora-pink/20"></i>
+</div>
+<p class="text-lg md:text-xl text-gray-300 leading-relaxed mb-8">
                     “Recomendo!! Profissional com ótima comunicação e
                     profissionalismo. O trabalho foi conduzido com muita clareza
                     do início ao fim.”
                   </p>
-
-                  <div class="flex items-center gap-4">
-                    <div
-                      class="w-12 h-12 rounded-full bg-gradient-to-br from-aurora-pink to-aurora-purple flex items-center justify-center text-white font-bold"
-                    >
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-gradient-to-br from-aurora-pink to-aurora-purple flex items-center justify-center text-white font-bold">
                       LC
                     </div>
-
-                    <div>
-                      <h3 class="font-semibold text-white">Larissa Costa</h3>
-
-                      <p class="text-sm text-gray-500">Consultora</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Depoimento 5 -->
-              <div class="min-w-full px-2">
-                <div
-                  class="bg-dark-card border border-dark-border rounded-2xl p-8 md:p-12 shadow-xl shadow-black/20 hover:border-aurora-green/40 transition"
-                >
-                  <div class="flex justify-between items-start mb-6">
-                    <div class="flex gap-1 text-yellow-400 text-lg">★★★★★</div>
-
-                    <i
-                      class="fas fa-quote-right text-3xl text-aurora-green/20"
-                    ></i>
-                  </div>
-
-                  <p
-                    class="text-lg md:text-xl text-gray-300 leading-relaxed mb-8"
-                  >
+<div>
+<h3 class="font-semibold text-white">Larissa Costa</h3>
+<p class="text-sm text-gray-500">Consultora</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Depoimento 5 -->
+<div class="min-w-full px-2">
+<div class="bg-dark-card border border-dark-border rounded-2xl p-8 md:p-12 shadow-xl shadow-black/20 hover:border-aurora-green/40 transition">
+<div class="flex justify-between items-start mb-6">
+<div class="flex gap-1 text-yellow-400 text-lg">★★★★★</div>
+<i class="fas fa-quote-right text-3xl text-aurora-green/20"></i>
+</div>
+<p class="text-lg md:text-xl text-gray-300 leading-relaxed mb-8">
                     “Muito bom o trabalho feito de automação, que vai ajudar
                     muito no nosso processo interno. A solução trouxe mais
                     agilidade para nossa operação.”
                   </p>
-
-                  <div class="flex items-center gap-4">
-                    <div
-                      class="w-12 h-12 rounded-full bg-gradient-to-br from-aurora-green to-aurora-purple flex items-center justify-center text-dark-bg font-bold"
-                    >
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-gradient-to-br from-aurora-green to-aurora-purple flex items-center justify-center text-dark-bg font-bold">
                       VG
                     </div>
-
-                    <div>
-                      <h3 class="font-semibold text-white">Victor Gomes</h3>
-
-                      <p class="text-sm text-gray-500">
+<div>
+<h3 class="font-semibold text-white">Victor Gomes</h3>
+<p class="text-sm text-gray-500">
                         Coordenador de operações
                       </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Botão anterior -->
-          <button
-            id="testimonialPrev"
-            type="button"
-            aria-label="Depoimento anterior"
-            class="absolute left-0 top-1/2 -translate-x-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-dark-card border border-dark-border text-gray-300 flex items-center justify-center hover:bg-aurora-green hover:text-dark-bg hover:border-aurora-green transition duration-300 shadow-lg"
-          >
-            <i class="fas fa-chevron-left"></i>
-          </button>
-
-          <!-- Botão próximo -->
-          <button
-            id="testimonialNext"
-            type="button"
-            aria-label="Próximo depoimento"
-            class="absolute right-0 top-1/2 translate-x-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-dark-card border border-dark-border text-gray-300 flex items-center justify-center hover:bg-aurora-green hover:text-dark-bg hover:border-aurora-green transition duration-300 shadow-lg"
-          >
-            <i class="fas fa-chevron-right"></i>
-          </button>
-
-          <!-- Indicadores -->
-          <div id="testimonialDots" class="flex justify-center gap-2 mt-8">
-            <button
-              type="button"
-              aria-label="Ir para depoimento 1"
-              class="testimonial-dot w-8 h-2 rounded-full bg-aurora-green transition-all duration-300"
-            ></button>
-
-            <button
-              type="button"
-              aria-label="Ir para depoimento 2"
-              class="testimonial-dot w-2 h-2 rounded-full bg-dark-border transition-all duration-300"
-            ></button>
-
-            <button
-              type="button"
-              aria-label="Ir para depoimento 3"
-              class="testimonial-dot w-2 h-2 rounded-full bg-dark-border transition-all duration-300"
-            ></button>
-
-            <button
-              type="button"
-              aria-label="Ir para depoimento 4"
-              class="testimonial-dot w-2 h-2 rounded-full bg-dark-border transition-all duration-300"
-            ></button>
-
-            <button
-              type="button"
-              aria-label="Ir para depoimento 5"
-              class="testimonial-dot w-2 h-2 rounded-full bg-dark-border transition-all duration-300"
-            ></button>
-          </div>
-
-          <!-- Contador -->
-          <div class="text-center mt-4">
-            <span id="testimonialCounter" class="text-xs text-gray-600">
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Botão anterior -->
+<button aria-label="Depoimento anterior" class="absolute left-0 top-1/2 -translate-x-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-dark-card border border-dark-border text-gray-300 flex items-center justify-center hover:bg-aurora-green hover:text-dark-bg hover:border-aurora-green transition duration-300 shadow-lg" id="testimonialPrev" type="button">
+<i class="fas fa-chevron-left"></i>
+</button>
+<!-- Botão próximo -->
+<button aria-label="Próximo depoimento" class="absolute right-0 top-1/2 translate-x-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-dark-card border border-dark-border text-gray-300 flex items-center justify-center hover:bg-aurora-green hover:text-dark-bg hover:border-aurora-green transition duration-300 shadow-lg" id="testimonialNext" type="button">
+<i class="fas fa-chevron-right"></i>
+</button>
+<!-- Indicadores -->
+<div class="flex justify-center gap-2 mt-8" id="testimonialDots">
+<button aria-label="Ir para depoimento 1" class="testimonial-dot w-8 h-2 rounded-full bg-aurora-green transition-all duration-300" type="button"></button>
+<button aria-label="Ir para depoimento 2" class="testimonial-dot w-2 h-2 rounded-full bg-dark-border transition-all duration-300" type="button"></button>
+<button aria-label="Ir para depoimento 3" class="testimonial-dot w-2 h-2 rounded-full bg-dark-border transition-all duration-300" type="button"></button>
+<button aria-label="Ir para depoimento 4" class="testimonial-dot w-2 h-2 rounded-full bg-dark-border transition-all duration-300" type="button"></button>
+<button aria-label="Ir para depoimento 5" class="testimonial-dot w-2 h-2 rounded-full bg-dark-border transition-all duration-300" type="button"></button>
+</div>
+<!-- Contador -->
+<div class="text-center mt-4">
+<span class="text-xs text-gray-600" id="testimonialCounter">
               01 / 05
             </span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Portfolio Section -->
-    <section id="portfolio" class="py-20">
-      <div class="container mx-auto px-6">
-        <h2 class="text-4xl font-bold text-center mb-12 gradient-text">
+</div>
+</div>
+</div>
+</section>
+<!-- Portfolio Section -->
+<section class="py-20" id="portfolio">
+<div class="container mx-auto px-6">
+<h2 class="text-4xl font-bold text-center mb-12 gradient-text">
           Portfólio
         </h2>
-
-        <!-- Seção: Projetos de Análise de Dados -->
-        <div class="mb-12">
-          <h3 class="text-2xl font-semibold mb-6 text-aurora-purple">
+<!-- Seção: Projetos de Análise de Dados -->
+<div class="mb-12">
+<h3 class="text-2xl font-semibold mb-6 text-aurora-purple">
             Projetos de Análise de Dados
           </h3>
-
-          <div class="grid md:grid-cols-3 gap-8">
-            <!-- Dashboard DRE -->
-            <div
-              class="bg-dark-card rounded-lg overflow-hidden card-hover group"
-            >
-              <div class="p-6">
-                <h3 class="text-xl font-semibold mb-2">Dashboard DRE</h3>
-                <p class="text-gray-400 mb-4">
+<div class="grid gap-8 grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 items-stretch gap-6 lg:gap-8">
+<!-- Dashboard DRE -->
+<div class="bg-dark-card overflow-hidden card-hover group portfolio-project-card rounded-xl h-full flex flex-col">
+<div class="portfolio-project-content p-6 flex flex-col flex-1">
+<h3 class="text-xl font-semibold mb-2">Dashboard DRE</h3>
+<p class="text-gray-400 mb-4 portfolio-project-description">
                   Dashboard de DRE com análise de orçado x realizado, resultados
                   acumulados e visão clara da performance financeira.
                 </p>
-                <div class="flex flex-wrap gap-2 mb-4">
-                  <span
-                    class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs"
-                  >
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs">
                     Power BI
                   </span>
-                </div>
-                <div class="flex space-x-4">
-                  <a
-                    href="https://app.powerbi.com/view?r=eyJrIjoiYWQ4ODc0NGEtZjY1Mi00ZWI1LWEzYTAtMzBjOWU4YzRmN2MyIiwidCI6ImEwOTkyNDhiLTEwNDYtNDVlMC04Yjc1LWJlMWYwZWY1ZmQzZiJ9"
-                    class="text-aurora-green hover:text-aurora-blue transition"
-                    target="_blank"
-                  >
-                    <i class="fas fa-external-link-alt"></i> Visualizar
+</div>
+<div class="space-x-4 portfolio-project-actions mt-auto pt-4 flex flex-wrap gap-4">
+<a class="text-aurora-green hover:text-aurora-blue transition" href="https://app.powerbi.com/view?r=eyJrIjoiYWQ4ODc0NGEtZjY1Mi00ZWI1LWEzYTAtMzBjOWU4YzRmN2MyIiwidCI6ImEwOTkyNDhiLTEwNDYtNDVlMC04Yjc1LWJlMWYwZWY1ZmQzZiJ9" target="_blank">
+<i class="fas fa-external-link-alt"></i> Visualizar
                   </a>
-                </div>
-              </div>
-            </div>
-
-            <!-- Dashboard RH -->
-            <div
-              class="bg-dark-card rounded-lg overflow-hidden card-hover group"
-            >
-              <div class="p-6">
-                <h3 class="text-xl font-semibold mb-2">Dashboard RH</h3>
-                <p class="text-gray-400 mb-4">
+</div>
+</div>
+</div>
+<!-- Dashboard RH -->
+<div class="bg-dark-card overflow-hidden card-hover group portfolio-project-card rounded-xl h-full flex flex-col">
+<div class="portfolio-project-content p-6 flex flex-col flex-1">
+<h3 class="text-xl font-semibold mb-2">Dashboard RH</h3>
+<p class="text-gray-400 mb-4 portfolio-project-description">
                   Indicadores estratégicos de RH como turnover, contratações,
                   desligamentos e evolução da folha salarial.
                 </p>
-                <div class="flex flex-wrap gap-2 mb-4">
-                  <span
-                    class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs"
-                  >
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs">
                     Power BI
                   </span>
-                </div>
-                <div class="flex space-x-4">
-                  <a
-                    href="https://app.powerbi.com/view?r=eyJrIjoiMWQxM2Q4MjAtNzA4MS00MmZiLTkyNDYtMjkyYWRiNDUwZDI4IiwidCI6ImEwOTkyNDhiLTEwNDYtNDVlMC04Yjc1LWJlMWYwZWY1ZmQzZiJ9"
-                    class="text-aurora-green hover:text-aurora-blue transition"
-                    target="_blank"
-                  >
-                    <i class="fas fa-external-link-alt"></i> Visualizar
+</div>
+<div class="space-x-4 portfolio-project-actions mt-auto pt-4 flex flex-wrap gap-4">
+<a class="text-aurora-green hover:text-aurora-blue transition" href="https://app.powerbi.com/view?r=eyJrIjoiMWQxM2Q4MjAtNzA4MS00MmZiLTkyNDYtMjkyYWRiNDUwZDI4IiwidCI6ImEwOTkyNDhiLTEwNDYtNDVlMC04Yjc1LWJlMWYwZWY1ZmQzZiJ9" target="_blank">
+<i class="fas fa-external-link-alt"></i> Visualizar
                   </a>
-                </div>
-              </div>
-            </div>
-
-            <!-- Dashboard Comercial -->
-            <div
-              class="bg-dark-card rounded-lg overflow-hidden card-hover group"
-            >
-              <div class="p-6">
-                <h3 class="text-xl font-semibold mb-2">Dashboard Comercial</h3>
-                <p class="text-gray-400 mb-4">
+</div>
+</div>
+</div>
+<!-- Dashboard Comercial -->
+<div class="bg-dark-card overflow-hidden card-hover group portfolio-project-card rounded-xl h-full flex flex-col">
+<div class="portfolio-project-content p-6 flex flex-col flex-1">
+<h3 class="text-xl font-semibold mb-2">Dashboard Comercial</h3>
+<p class="text-gray-400 mb-4 portfolio-project-description">
                   Visão completa de vendas, lucro, clientes e desempenho
                   comercial com análises YoY e Pareto 80/20.
                 </p>
-                <div class="flex flex-wrap gap-2 mb-4">
-                  <span
-                    class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs"
-                  >
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs">
                     Power BI
                   </span>
-                </div>
-                <div class="flex space-x-4">
-                  <a
-                    href="https://app.powerbi.com/view?r=eyJrIjoiZDcxNWIwMjAtOWZmOS00ODQyLWEyMTEtOTE2ODg4MmM2NDYzIiwidCI6ImEwOTkyNDhiLTEwNDYtNDVlMC04Yjc1LWJlMWYwZWY1ZmQzZiJ9"
-                    class="text-aurora-green hover:text-aurora-blue transition"
-                    target="_blank"
-                  >
-                    <i class="fas fa-external-link-alt"></i> Visualizar
+</div>
+<div class="space-x-4 portfolio-project-actions mt-auto pt-4 flex flex-wrap gap-4">
+<a class="text-aurora-green hover:text-aurora-blue transition" href="https://app.powerbi.com/view?r=eyJrIjoiZDcxNWIwMjAtOWZmOS00ODQyLWEyMTEtOTE2ODg4MmM2NDYzIiwidCI6ImEwOTkyNDhiLTEwNDYtNDVlMC04Yjc1LWJlMWYwZWY1ZmQzZiJ9" target="_blank">
+<i class="fas fa-external-link-alt"></i> Visualizar
                   </a>
-                </div>
-              </div>
-            </div>
-
-            <!-- Dashboard Estoque -->
-            <div
-              class="bg-dark-card rounded-lg overflow-hidden card-hover group"
-            >
-              <div class="p-6">
-                <h3 class="text-xl font-semibold mb-2">Dashboard Estoque</h3>
-                <p class="text-gray-400 mb-4">
+</div>
+</div>
+</div>
+<!-- Dashboard Estoque -->
+<div class="bg-dark-card overflow-hidden card-hover group portfolio-project-card rounded-xl h-full flex flex-col">
+<div class="portfolio-project-content p-6 flex flex-col flex-1">
+<h3 class="text-xl font-semibold mb-2">Dashboard Estoque</h3>
+<p class="text-gray-400 mb-4 portfolio-project-description">
                   Controle de estoque com análise de custos, margens, produtos
                   críticos e ranking de vendas.
                 </p>
-                <div class="flex flex-wrap gap-2 mb-4">
-                  <span
-                    class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs"
-                  >
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs">
                     Power BI
                   </span>
-                </div>
-                <div class="flex space-x-4">
-                  <a
-                    href="https://app.powerbi.com/view?r=eyJrIjoiZjA5Y2Q1N2UtNmRjOC00OWUyLWIyZDUtZmJiMGNjZDViMjY3IiwidCI6ImEwOTkyNDhiLTEwNDYtNDVlMC04Yjc1LWJlMWYwZWY1ZmQzZiJ9"
-                    class="text-aurora-green hover:text-aurora-blue transition"
-                    target="_blank"
-                  >
-                    <i class="fas fa-external-link-alt"></i> Visualizar
+</div>
+<div class="space-x-4 portfolio-project-actions mt-auto pt-4 flex flex-wrap gap-4">
+<a class="text-aurora-green hover:text-aurora-blue transition" href="https://app.powerbi.com/view?r=eyJrIjoiZjA5Y2Q1N2UtNmRjOC00OWUyLWIyZDUtZmJiMGNjZDViMjY3IiwidCI6ImEwOTkyNDhiLTEwNDYtNDVlMC04Yjc1LWJlMWYwZWY1ZmQzZiJ9" target="_blank">
+<i class="fas fa-external-link-alt"></i> Visualizar
                   </a>
-                </div>
-              </div>
-            </div>
-
-            <!-- Dashboard Financeiro -->
-            <div
-              class="bg-dark-card rounded-lg overflow-hidden card-hover group"
-            >
-              <div class="p-6">
-                <h3 class="text-xl font-semibold mb-2">Dashboard Financeiro</h3>
-                <p class="text-gray-400 mb-4">
+</div>
+</div>
+</div>
+<!-- Dashboard Financeiro -->
+<div class="bg-dark-card overflow-hidden card-hover group portfolio-project-card rounded-xl h-full flex flex-col">
+<div class="portfolio-project-content p-6 flex flex-col flex-1">
+<h3 class="text-xl font-semibold mb-2">Dashboard Financeiro</h3>
+<p class="text-gray-400 mb-4 portfolio-project-description">
                   Monitoramento financeiro com foco em recebimentos, pagamentos,
                   lucro acumulado e indicadores MoM e YoY.
                 </p>
-                <div class="flex flex-wrap gap-2 mb-4">
-                  <span
-                    class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs"
-                  >
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs">
                     Power BI
                   </span>
-                </div>
-                <div class="flex space-x-4">
-                  <a
-                    href="https://app.powerbi.com/view?r=eyJrIjoiYWU4ZjlhNGUtZTU1My00YTRkLThmZGQtNmIzODRhMzgxNmExIiwidCI6ImEwOTkyNDhiLTEwNDYtNDVlMC04Yjc1LWJlMWYwZWY1ZmQzZiJ9"
-                    class="text-aurora-green hover:text-aurora-blue transition"
-                    target="_blank"
-                  >
-                    <i class="fas fa-external-link-alt"></i> Visualizar
+</div>
+<div class="space-x-4 portfolio-project-actions mt-auto pt-4 flex flex-wrap gap-4">
+<a class="text-aurora-green hover:text-aurora-blue transition" href="https://app.powerbi.com/view?r=eyJrIjoiYWU4ZjlhNGUtZTU1My00YTRkLThmZGQtNmIzODRhMzgxNmExIiwidCI6ImEwOTkyNDhiLTEwNDYtNDVlMC04Yjc1LWJlMWYwZWY1ZmQzZiJ9" target="_blank">
+<i class="fas fa-external-link-alt"></i> Visualizar
                   </a>
-                </div>
-              </div>
-            </div>
-
-            <!-- Dashboard Logística -->
-            <div
-              class="bg-dark-card rounded-lg overflow-hidden card-hover group"
-            >
-              <div class="p-6">
-                <h3 class="text-xl font-semibold mb-2">Dashboard Logística</h3>
-                <p class="text-gray-400 mb-4">
+</div>
+</div>
+</div>
+<!-- Dashboard Logística -->
+<div class="bg-dark-card overflow-hidden card-hover group portfolio-project-card rounded-xl h-full flex flex-col">
+<div class="portfolio-project-content p-6 flex flex-col flex-1">
+<h3 class="text-xl font-semibold mb-2">Dashboard Logística</h3>
+<p class="text-gray-400 mb-4 portfolio-project-description">
                   Análise de custos logísticos, fretes, entregas e eficiência
                   operacional baseada em dados do SQL Server.
                 </p>
-                <div class="flex flex-wrap gap-2 mb-4">
-                  <span
-                    class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs"
-                  >
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs">
                     Power BI
                   </span>
-                </div>
-                <div class="flex space-x-4">
-                  <a
-                    href="https://app.powerbi.com/view?r=eyJrIjoiZmM1M2U3OWQtMGQyNC00YzRlLTlhNjctNTgxMmU2NTdlNGVkIiwidCI6ImEwOTkyNDhiLTEwNDYtNDVlMC04Yjc1LWJlMWYwZWY1ZmQzZiJ9"
-                    class="text-aurora-green hover:text-aurora-blue transition"
-                    target="_blank"
-                  >
-                    <i class="fas fa-external-link-alt"></i> Visualizar
+</div>
+<div class="space-x-4 portfolio-project-actions mt-auto pt-4 flex flex-wrap gap-4">
+<a class="text-aurora-green hover:text-aurora-blue transition" href="https://app.powerbi.com/view?r=eyJrIjoiZmM1M2U3OWQtMGQyNC00YzRlLTlhNjctNTgxMmU2NTdlNGVkIiwidCI6ImEwOTkyNDhiLTEwNDYtNDVlMC04Yjc1LWJlMWYwZWY1ZmQzZiJ9" target="_blank">
+<i class="fas fa-external-link-alt"></i> Visualizar
                   </a>
-                </div>
-              </div>
-            </div>
-
-            <!-- Dashboard SAC -->
-            <div
-              class="bg-dark-card rounded-lg overflow-hidden card-hover group"
-            >
-              <div class="p-6">
-                <h3 class="text-xl font-semibold mb-2">Dashboard SAC</h3>
-                <p class="text-gray-400 mb-4">
+</div>
+</div>
+</div>
+<!-- Dashboard SAC -->
+<div class="bg-dark-card overflow-hidden card-hover group portfolio-project-card rounded-xl h-full flex flex-col">
+<div class="portfolio-project-content p-6 flex flex-col flex-1">
+<h3 class="text-xl font-semibold mb-2">Dashboard SAC</h3>
+<p class="text-gray-400 mb-4 portfolio-project-description">
                   Indicadores de atendimento ao cliente com foco em volume,
                   tempo de resposta e eficiência da equipe.
                 </p>
-                <div class="flex flex-wrap gap-2 mb-4">
-                  <span
-                    class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs"
-                  >
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs">
                     Power BI
                   </span>
-                </div>
-                <div class="flex space-x-4">
-                  <a
-                    href="https://app.powerbi.com/view?r=eyJrIjoiYzkwYjkzZjEtMzIxNC00Njg4LTgzNDktNDNjZWE0ZmU1NTM3IiwidCI6ImEwOTkyNDhiLTEwNDYtNDVlMC04Yjc1LWJlMWYwZWY1ZmQzZiJ9"
-                    class="text-aurora-green hover:text-aurora-blue transition"
-                    target="_blank"
-                  >
-                    <i class="fas fa-external-link-alt"></i> Visualizar
+</div>
+<div class="space-x-4 portfolio-project-actions mt-auto pt-4 flex flex-wrap gap-4">
+<a class="text-aurora-green hover:text-aurora-blue transition" href="https://app.powerbi.com/view?r=eyJrIjoiYzkwYjkzZjEtMzIxNC00Njg4LTgzNDktNDNjZWE0ZmU1NTM3IiwidCI6ImEwOTkyNDhiLTEwNDYtNDVlMC04Yjc1LWJlMWYwZWY1ZmQzZiJ9" target="_blank">
+<i class="fas fa-external-link-alt"></i> Visualizar
                   </a>
-                </div>
-              </div>
-            </div>
-
-            <!-- Dashboard Compras -->
-            <div
-              class="bg-dark-card rounded-lg overflow-hidden card-hover group"
-            >
-              <div class="p-6">
-                <h3 class="text-xl font-semibold mb-2">Dashboard Compras</h3>
-                <p class="text-gray-400 mb-4">
+</div>
+</div>
+</div>
+<!-- Dashboard Compras -->
+<div class="bg-dark-card overflow-hidden card-hover group portfolio-project-card rounded-xl h-full flex flex-col">
+<div class="portfolio-project-content p-6 flex flex-col flex-1">
+<h3 class="text-xl font-semibold mb-2">Dashboard Compras</h3>
+<p class="text-gray-400 mb-4 portfolio-project-description">
                   Gestão de compras com análise de custos, lead time, atrasos e
                   savings gerados.
                 </p>
-                <div class="flex flex-wrap gap-2 mb-4">
-                  <span
-                    class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs"
-                  >
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs">
                     Power BI
                   </span>
-                </div>
-                <div class="flex space-x-4">
-                  <a
-                    href="https://app.powerbi.com/view?r=eyJrIjoiMjE4MDA4ZGYtMDE3NC00NjZkLTlmMzctZDE4Nzk3NGU4YjlkIiwidCI6ImEwOTkyNDhiLTEwNDYtNDVlMC04Yjc1LWJlMWYwZWY1ZmQzZiJ9"
-                    class="text-aurora-green hover:text-aurora-blue transition"
-                    target="_blank"
-                  >
-                    <i class="fas fa-external-link-alt"></i> Visualizar
+</div>
+<div class="space-x-4 portfolio-project-actions mt-auto pt-4 flex flex-wrap gap-4">
+<a class="text-aurora-green hover:text-aurora-blue transition" href="https://app.powerbi.com/view?r=eyJrIjoiMjE4MDA4ZGYtMDE3NC00NjZkLTlmMzctZDE4Nzk3NGU4YjlkIiwidCI6ImEwOTkyNDhiLTEwNDYtNDVlMC04Yjc1LWJlMWYwZWY1ZmQzZiJ9" target="_blank">
+<i class="fas fa-external-link-alt"></i> Visualizar
                   </a>
-                </div>
-              </div>
-            </div>
-
-            <!-- Dashboard Produção -->
-            <div
-              class="bg-dark-card rounded-lg overflow-hidden card-hover group"
-            >
-              <div class="p-6">
-                <h3 class="text-xl font-semibold mb-2">Dashboard Produção</h3>
-                <p class="text-gray-400 mb-4">
+</div>
+</div>
+</div>
+<!-- Dashboard Produção -->
+<div class="bg-dark-card overflow-hidden card-hover group portfolio-project-card rounded-xl h-full flex flex-col">
+<div class="portfolio-project-content p-6 flex flex-col flex-1">
+<h3 class="text-xl font-semibold mb-2">Dashboard Produção</h3>
+<p class="text-gray-400 mb-4 portfolio-project-description">
                   Monitoramento de produção com indicadores de OEE,
                   produtividade, qualidade e disponibilidade.
                 </p>
-                <div class="flex flex-wrap gap-2 mb-4">
-                  <span
-                    class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs"
-                  >
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs">
                     Power BI
                   </span>
-                </div>
-                <div class="flex space-x-4">
-                  <a
-                    href="https://app.powerbi.com/view?r=eyJrIjoiMmNhYWRkNDktMWEyMS00MzNiLWE3MmItNGViMzNmOWEyM2M0IiwidCI6ImEwOTkyNDhiLTEwNDYtNDVlMC04Yjc1LWJlMWYwZWY1ZmQzZiJ9"
-                    class="text-aurora-green hover:text-aurora-blue transition"
-                    target="_blank"
-                  >
-                    <i class="fas fa-external-link-alt"></i> Visualizar
+</div>
+<div class="space-x-4 portfolio-project-actions mt-auto pt-4 flex flex-wrap gap-4">
+<a class="text-aurora-green hover:text-aurora-blue transition" href="https://app.powerbi.com/view?r=eyJrIjoiMmNhYWRkNDktMWEyMS00MzNiLWE3MmItNGViMzNmOWEyM2M0IiwidCI6ImEwOTkyNDhiLTEwNDYtNDVlMC04Yjc1LWJlMWYwZWY1ZmQzZiJ9" target="_blank">
+<i class="fas fa-external-link-alt"></i> Visualizar
                   </a>
-                </div>
-              </div>
-            </div>
-
-            <!-- Dashboard transportadora -->
-            <div
-              class="bg-dark-card rounded-lg overflow-hidden card-hover group"
-            >
-              <div class="p-6">
-                <h3 class="text-xl font-semibold mb-2">
+</div>
+</div>
+</div>
+<!-- Dashboard transportadora -->
+<div class="bg-dark-card overflow-hidden card-hover group portfolio-project-card rounded-xl h-full flex flex-col">
+<div class="portfolio-project-content p-6 flex flex-col flex-1">
+<h3 class="text-xl font-semibold mb-2">
                   Dashboard Transportadora
                 </h3>
-                <p class="text-gray-400 mb-4">
+<p class="text-gray-400 mb-4 portfolio-project-description">
                   Dashboard de transportadora com indicadores de entregas, tempo
                   na estrada, valor por entrega e análise por destino.
                 </p>
-                <div class="flex flex-wrap gap-2 mb-4">
-                  <span
-                    class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs"
-                  >
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs">
                     Looker Studio
                   </span>
-                </div>
-                <div class="flex space-x-4">
-                  <a
-                    href="https://lookerstudio.google.com/reporting/71092892-b8ef-4c7b-9145-61954e15971b/page/vDw8E"
-                    class="text-aurora-green hover:text-aurora-blue transition"
-                    target="_blank"
-                  >
-                    <i class="fas fa-external-link-alt"></i> Visualizar
+</div>
+<div class="space-x-4 portfolio-project-actions mt-auto pt-4 flex flex-wrap gap-4">
+<a class="text-aurora-green hover:text-aurora-blue transition" href="https://lookerstudio.google.com/reporting/71092892-b8ef-4c7b-9145-61954e15971b/page/vDw8E" target="_blank">
+<i class="fas fa-external-link-alt"></i> Visualizar
                   </a>
-                </div>
-              </div>
-            </div>
-
-            <div
-              class="bg-dark-card rounded-lg overflow-hidden card-hover group"
-            >
-              <div class="p-6">
-                <h3 class="text-xl font-semibold mb-2">
+</div>
+</div>
+</div>
+<div class="bg-dark-card overflow-hidden card-hover group portfolio-project-card rounded-xl h-full flex flex-col">
+<div class="portfolio-project-content p-6 flex flex-col flex-1">
+<h3 class="text-xl font-semibold mb-2">
                   Dashboard Vendas de Carros
                 </h3>
-                <p class="text-gray-400 mb-4">
+<p class="text-gray-400 mb-4 portfolio-project-description">
                   Dashboard de vendas de carros com análise de faturamento,
                   lucro, desempenho por loja e por modelo/estado.
                 </p>
-                <div class="flex flex-wrap gap-2 mb-4">
-                  <span
-                    class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs"
-                  >
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs">
                     Looker Studio
                   </span>
-                </div>
-                <div class="flex space-x-4">
-                  <a
-                    href="https://lookerstudio.google.com/reporting/fe7eb149-0ccd-409b-baec-8c28e7dbebf1/page/6Hr6E"
-                    class="text-aurora-green hover:text-aurora-blue transition"
-                    target="_blank"
-                  >
-                    <i class="fas fa-external-link-alt"></i> Visualizar
+</div>
+<div class="space-x-4 portfolio-project-actions mt-auto pt-4 flex flex-wrap gap-4">
+<a class="text-aurora-green hover:text-aurora-blue transition" href="https://lookerstudio.google.com/reporting/fe7eb149-0ccd-409b-baec-8c28e7dbebf1/page/6Hr6E" target="_blank">
+<i class="fas fa-external-link-alt"></i> Visualizar
                   </a>
-                </div>
-              </div>
-            </div>
-
-            <div
-              class="bg-dark-card rounded-lg overflow-hidden card-hover group"
-            >
-              <div class="p-6">
-                <h3 class="text-xl font-semibold mb-2">
+</div>
+</div>
+</div>
+<div class="bg-dark-card overflow-hidden card-hover group portfolio-project-card rounded-xl h-full flex flex-col">
+<div class="portfolio-project-content p-6 flex flex-col flex-1">
+<h3 class="text-xl font-semibold mb-2">
                   Análise de dados com SQL de aluguel de bicicletas
                 </h3>
-                <p class="text-gray-400 mb-4">
+<p class="text-gray-400 mb-4 portfolio-project-description">
                   Este projeto tem como objetivo explorar e analisar uma base de
                   dados de corridas, utilizando SQL para responder a perguntas
                   importantes sobre o comportamento dos usuários ao longo do
                   tempo.
                 </p>
-                <div class="flex flex-wrap gap-2 mb-4">
-                  <span
-                    class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs"
-                  >
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs">
                     SQL
                   </span>
-                </div>
-                <div class="flex space-x-4">
-                  <a
-                    href="https://docs.google.com/presentation/d/1RhevL19DR2oAEr9pL-ZyZF7DzeJqTjYl-YR9LCME8MA/present"
-                    class="text-aurora-green hover:text-aurora-blue transition"
-                    target="_blank"
-                  >
-                    <i class="fas fa-external-link-alt"></i> Visualizar
+</div>
+<div class="space-x-4 portfolio-project-actions mt-auto pt-4 flex flex-wrap gap-4">
+<a class="text-aurora-green hover:text-aurora-blue transition" href="https://docs.google.com/presentation/d/1RhevL19DR2oAEr9pL-ZyZF7DzeJqTjYl-YR9LCME8MA/present" target="_blank">
+<i class="fas fa-external-link-alt"></i> Visualizar
                   </a>
-                </div>
-              </div>
-            </div>
-
-            <div
-              class="bg-dark-card rounded-lg overflow-hidden card-hover group"
-            >
-              <div class="p-6">
-                <h3 class="text-xl font-semibold mb-2">
+</div>
+</div>
+</div>
+<div class="bg-dark-card overflow-hidden card-hover group portfolio-project-card rounded-xl h-full flex flex-col">
+<div class="portfolio-project-content p-6 flex flex-col flex-1">
+<h3 class="text-xl font-semibold mb-2">
                   Análise de dados com SQL do e-commerce Olist
                 </h3>
-                <p class="text-gray-400 mb-4">
+<p class="text-gray-400 mb-4 portfolio-project-description">
                   Análise de dados visando explorar informações de vendas,
                   produtos e clientes para gerar insights úteis ao negócio.
                 </p>
-                <div class="flex flex-wrap gap-2 mb-4">
-                  <span
-                    class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs"
-                  >
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs">
                     SQL
                   </span>
-                </div>
-                <div class="flex space-x-4">
-                  <a
-                    href="https://docs.google.com/presentation/d/1MhbHWj9jds5_Dqb6dpWNo1coUgiLocxWOqdzDOCBS-g/present"
-                    class="text-aurora-green hover:text-aurora-blue transition"
-                    target="_blank"
-                  >
-                    <i class="fas fa-external-link-alt"></i> Visualizar
+</div>
+<div class="space-x-4 portfolio-project-actions mt-auto pt-4 flex flex-wrap gap-4">
+<a class="text-aurora-green hover:text-aurora-blue transition" href="https://docs.google.com/presentation/d/1MhbHWj9jds5_Dqb6dpWNo1coUgiLocxWOqdzDOCBS-g/present" target="_blank">
+<i class="fas fa-external-link-alt"></i> Visualizar
                   </a>
-                </div>
-              </div>
-            </div>
-
-            <div
-              class="bg-dark-card rounded-lg overflow-hidden card-hover group"
-            >
-              <div class="p-6">
-                <h3 class="text-xl font-semibold mb-2">Análise de crédito</h3>
-                <p class="text-gray-400 mb-4">
+</div>
+</div>
+</div>
+<div class="bg-dark-card overflow-hidden card-hover group portfolio-project-card rounded-xl h-full flex flex-col">
+<div class="portfolio-project-content p-6 flex flex-col flex-1">
+<h3 class="text-xl font-semibold mb-2">Análise de crédito</h3>
+<p class="text-gray-400 mb-4 portfolio-project-description">
                   Este projeto realiza uma análise exploratória de um conjunto
                   de dados de crédito utilizando Python e bibliotecas populares
                   para ciência de dados, como Pandas, Matplotlib, Seaborn e
                   Plotly.
                 </p>
-                <div class="flex flex-wrap gap-2 mb-4">
-                  <span
-                    class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs"
-                  >
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs">
                     Python
                   </span>
-                </div>
-                <div class="flex space-x-4">
-                  <a
-                    href="https://github.com/cleanthob/analise-de-credito"
-                    class="text-aurora-green hover:text-aurora-blue transition"
-                    target="_blank"
-                  >
-                    <i class="fas fa-external-link-alt"></i> Visualizar
+</div>
+<div class="space-x-4 portfolio-project-actions mt-auto pt-4 flex flex-wrap gap-4">
+<a class="text-aurora-green hover:text-aurora-blue transition" href="https://github.com/cleanthob/analise-de-credito" target="_blank">
+<i class="fas fa-external-link-alt"></i> Visualizar
                   </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Seção: Projetos de Desenvolvimento Web -->
-        <div class="mb-12">
-          <h3 class="text-2xl font-semibold mb-6 text-aurora-purple">
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Seção: Projetos de Desenvolvimento Web -->
+<div class="mb-12">
+<h3 class="text-2xl font-semibold mb-6 text-aurora-purple">
             Desenvolvimento Web
           </h3>
-
-          <div class="grid md:grid-cols-3 gap-8">
-            <!-- Plataforma para anúncios de veículos -->
-            <div
-              class="bg-dark-card rounded-lg overflow-hidden card-hover group"
-            >
-              <div class="h-48">
-                <iframe
-                  class="w-full h-full"
-                  src="https://www.youtube.com/embed/4jX94Du4WFk"
-                  title="Apresentação do projeto"
-                  frameborder="0"
-                  allowfullscreen
-                ></iframe>
-              </div>
-              <div class="p-6">
-                <h3 class="text-xl font-semibold mb-2">
+<div class="grid gap-8 grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 items-stretch gap-6 lg:gap-8">
+<!-- Plataforma para anúncios de veículos -->
+<div class="bg-dark-card overflow-hidden card-hover group portfolio-project-card rounded-xl h-full flex flex-col">
+<div class="portfolio-project-media aspect-video w-full shrink-0">
+<iframe allowfullscreen="" class="w-full h-full" frameborder="0" src="https://www.youtube.com/embed/4jX94Du4WFk" title="Apresentação do projeto"></iframe>
+</div>
+<div class="portfolio-project-content p-6 flex flex-col flex-1">
+<h3 class="text-xl font-semibold mb-2">
                   Plataforma para anúncios de veículos
                 </h3>
-                <p class="text-gray-400 mb-4">
+<p class="text-gray-400 mb-4 portfolio-project-description">
                   A plataforma permite a publicação e gerenciamento de anúncios
                   de veículos.
                 </p>
-                <div class="flex flex-wrap gap-2 mb-4">
-                  <span
-                    class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs"
-                  >
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs">
                     TypeScript
                   </span>
-                  <span
-                    class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs"
-                  >
+<span class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs">
                     React
                   </span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Supermarket API -->
-            <div
-              class="bg-dark-card rounded-lg overflow-hidden card-hover group"
-            >
-              <div class="p-6">
-                <h3 class="text-xl font-semibold mb-2">Supermarket API</h3>
-                <p class="text-gray-400 mb-4">
+</div>
+</div>
+</div>
+<!-- Supermarket API -->
+<div class="bg-dark-card overflow-hidden card-hover group portfolio-project-card rounded-xl h-full flex flex-col">
+<div class="portfolio-project-content p-6 flex flex-col flex-1">
+<h3 class="text-xl font-semibold mb-2">Supermarket API</h3>
+<p class="text-gray-400 mb-4 portfolio-project-description">
                   API REST para gerenciamento das operações de um supermercado,
                   com autenticação, autorização e persistência de dados.
                 </p>
-                <div class="flex flex-wrap gap-2 mb-4">
-                  <span
-                    class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs"
-                  >
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs">
                     Node.js
                   </span>
-                  <span
-                    class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs"
-                  >
+<span class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs">
                     Express
                   </span>
-                  <span
-                    class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs"
-                  >
+<span class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs">
                     Prisma
                   </span>
-                  <span
-                    class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs"
-                  >
+<span class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs">
                     PostgreSQL
                   </span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Sistema de Autenticação NestJS -->
-            <div
-              class="bg-dark-card rounded-lg overflow-hidden card-hover group"
-            >
-              <div class="p-6">
-                <h3 class="text-xl font-semibold mb-2">
+</div>
+</div>
+</div>
+<!-- Sistema de Autenticação NestJS -->
+<div class="bg-dark-card overflow-hidden card-hover group portfolio-project-card rounded-xl h-full flex flex-col">
+<div class="portfolio-project-content p-6 flex flex-col flex-1">
+<h3 class="text-xl font-semibold mb-2">
                   Sistema de Autenticação NestJS
                 </h3>
-                <p class="text-gray-400 mb-4">
+<p class="text-gray-400 mb-4 portfolio-project-description">
                   API backend com autenticação JWT, proteção de rotas e serviços
                   organizados com NestJS, TypeScript, Prisma e PostgreSQL.
                 </p>
-                <div class="flex flex-wrap gap-2 mb-4">
-                  <span
-                    class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs"
-                  >
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs">
                     NestJS
                   </span>
-                  <span
-                    class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs"
-                  >
+<span class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs">
                     TypeScript
                   </span>
-                  <span
-                    class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs"
-                  >
+<span class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs">
                     JWT
                   </span>
-                  <span
-                    class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs"
-                  >
+<span class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs">
                     Prisma
                   </span>
-                </div>
-              </div>
-            </div>
-
-            <!-- FrontPet - site de e-commerce -->
-            <div
-              class="bg-dark-card rounded-lg overflow-hidden card-hover group"
-            >
-              <div class="h-48">
-                <iframe
-                  class="w-full h-full"
-                  src="https://www.youtube.com/embed/_U7ytVUI-FE"
-                  title="Apresentação do projeto"
-                  frameborder="0"
-                  allowfullscreen
-                ></iframe>
-              </div>
-              <div class="p-6">
-                <h3 class="text-xl font-semibold mb-2">
+</div>
+</div>
+</div>
+<!-- FrontPet - site de e-commerce -->
+<div class="bg-dark-card overflow-hidden card-hover group portfolio-project-card rounded-xl h-full flex flex-col">
+<div class="portfolio-project-media aspect-video w-full shrink-0">
+<iframe allowfullscreen="" class="w-full h-full" frameborder="0" src="https://www.youtube.com/embed/_U7ytVUI-FE" title="Apresentação do projeto"></iframe>
+</div>
+<div class="portfolio-project-content p-6 flex flex-col flex-1">
+<h3 class="text-xl font-semibold mb-2">
                   FrontPet - site de e-commerce
                 </h3>
-                <p class="text-gray-400 mb-4">
+<p class="text-gray-400 mb-4 portfolio-project-description">
                   FrontPet é uma aplicação de e-commerce. O projeto permite
                   visualizar produtos, consultar seus detalhes e gerenciar um
                   carrinho de compras.
                 </p>
-                <div class="flex flex-wrap gap-2 mb-4">
-                  <span
-                    class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs"
-                  >
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs">
                     TypeScript
                   </span>
-                  <span
-                    class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs"
-                  >
+<span class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs">
                     React
                   </span>
-                  <span
-                    class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs"
-                  >
+<span class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs">
                     Tailwind CSS
                   </span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Sistema para pizzaria -->
-            <div
-              class="bg-dark-card rounded-lg overflow-hidden card-hover group"
-            >
-              <div class="h-48">
-                <iframe
-                  class="w-full h-full"
-                  src="https://www.youtube.com/embed/Q58BR2sO-Yk"
-                  title="Apresentação do projeto"
-                  frameborder="0"
-                  allowfullscreen
-                ></iframe>
-              </div>
-              <div class="p-6">
-                <h3 class="text-xl font-semibold mb-2">
+</div>
+</div>
+</div>
+<!-- Sistema para pizzaria -->
+<div class="bg-dark-card overflow-hidden card-hover group portfolio-project-card rounded-xl h-full flex flex-col">
+<div class="portfolio-project-media aspect-video w-full shrink-0">
+<iframe allowfullscreen="" class="w-full h-full" frameborder="0" src="https://www.youtube.com/embed/Q58BR2sO-Yk" title="Apresentação do projeto"></iframe>
+</div>
+<div class="portfolio-project-content p-6 flex flex-col flex-1">
+<h3 class="text-xl font-semibold mb-2">
                   Sistema completo para pizzaria
                 </h3>
-                <p class="text-gray-400 mb-4">
+<p class="text-gray-400 mb-4 portfolio-project-description">
                   O sistema foi pensado para facilitar o controle de produtos,
                   categorias, pedidos e usuários, trazendo mais organização e
                   praticidade para o dia a dia do negócio.
                 </p>
-                <div class="flex flex-wrap gap-2 mb-4">
-                  <span
-                    class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs"
-                  >
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs">
                     TypeScript
                   </span>
-                  <span
-                    class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs"
-                  >
+<span class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs">
                     React
                   </span>
-                  <span
-                    class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs"
-                  >
+<span class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs">
                     Tailwind CSS
                   </span>
-                  <span
-                    class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs"
-                  >
+<span class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs">
                     Prisma
                   </span>
-                  <span
-                    class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs"
-                  >
+<span class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs">
                     Next.js
                   </span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Seção: Automações -->
-        <div class="mb-12">
-          <h3 class="text-2xl font-semibold mb-6 text-aurora-purple">
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Seção: Automações -->
+<div class="mb-12">
+<h3 class="text-2xl font-semibold mb-6 text-aurora-purple">
             Automações
           </h3>
-
-          <div class="grid md:grid-cols-3 gap-8">
-            <!-- Cadastro de produtos em ERP -->
-            <div
-              class="bg-dark-card rounded-lg overflow-hidden card-hover group"
-            >
-              <div class="h-48">
-                <iframe
-                  class="w-full h-full"
-                  src="https://www.youtube.com/embed/xfjLUQd70QQ"
-                  title="Apresentação do projeto"
-                  frameborder="0"
-                  allowfullscreen
-                ></iframe>
-              </div>
-              <div class="p-6">
-                <h3 class="text-xl font-semibold mb-2">
+<div class="grid gap-8 grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 items-stretch gap-6 lg:gap-8">
+<!-- Cadastro de produtos em ERP -->
+<div class="bg-dark-card overflow-hidden card-hover group portfolio-project-card rounded-xl h-full flex flex-col">
+<div class="portfolio-project-media aspect-video w-full shrink-0">
+<iframe allowfullscreen="" class="w-full h-full" frameborder="0" src="https://www.youtube.com/embed/xfjLUQd70QQ" title="Apresentação do projeto"></iframe>
+</div>
+<div class="portfolio-project-content p-6 flex flex-col flex-1">
+<h3 class="text-xl font-semibold mb-2">
                   Cadastro de produtos em ERP
                 </h3>
-                <p class="text-gray-400 mb-4">
+<p class="text-gray-400 mb-4 portfolio-project-description">
                   O projeto visa automatizar o cadastro de produtos em um ERP.
                   Os dados são extraídos de arquivos Excel e inseridos no ERP.
                 </p>
-                <div class="flex flex-wrap gap-2 mb-4">
-                  <span
-                    class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs"
-                  >
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs">
                     Python
                   </span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Coleta de dados de criptomoedas -->
-            <div
-              class="bg-dark-card rounded-lg overflow-hidden card-hover group"
-            >
-              <div class="h-48">
-                <iframe
-                  class="w-full h-full"
-                  src="https://www.youtube.com/embed/zWMIRfF0pMM"
-                  title="Apresentação do projeto"
-                  frameborder="0"
-                  allowfullscreen
-                ></iframe>
-              </div>
-              <div class="p-6">
-                <h3 class="text-xl font-semibold mb-2">
+</div>
+</div>
+</div>
+<!-- Coleta de dados de criptomoedas -->
+<div class="bg-dark-card overflow-hidden card-hover group portfolio-project-card rounded-xl h-full flex flex-col">
+<div class="portfolio-project-media aspect-video w-full shrink-0">
+<iframe allowfullscreen="" class="w-full h-full" frameborder="0" src="https://www.youtube.com/embed/zWMIRfF0pMM" title="Apresentação do projeto"></iframe>
+</div>
+<div class="portfolio-project-content p-6 flex flex-col flex-1">
+<h3 class="text-xl font-semibold mb-2">
                   Coleta de dados de criptomoedas
                 </h3>
-                <p class="text-gray-400 mb-4">
+<p class="text-gray-400 mb-4 portfolio-project-description">
                   O projeto visa automatizar a coleta de dados de criptomoedas
                   do site CoinGecko usando Selenium.
                 </p>
-                <div class="flex flex-wrap gap-2 mb-4">
-                  <span
-                    class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs"
-                  >
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs">
                     Python
                   </span>
-                  <span
-                    class="px-2 py-1 bg-aurora-blue/20 text-aurora-blue rounded text-xs"
-                  >
+<span class="px-2 py-1 bg-aurora-blue/20 text-aurora-blue rounded text-xs">
                     SQL
                   </span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Envio automatizado de relatórios -->
-            <div
-              class="bg-dark-card rounded-lg overflow-hidden card-hover group"
-            >
-              <div class="h-48">
-                <iframe
-                  class="w-full h-full"
-                  src="https://www.youtube.com/embed/UFx8uqTqVpI"
-                  title="Apresentação do projeto"
-                  frameborder="0"
-                  allowfullscreen
-                ></iframe>
-              </div>
-              <div class="p-6">
-                <h3 class="text-xl font-semibold mb-2">
+</div>
+</div>
+</div>
+<!-- Envio automatizado de relatórios -->
+<div class="bg-dark-card overflow-hidden card-hover group portfolio-project-card rounded-xl h-full flex flex-col">
+<div class="portfolio-project-media aspect-video w-full shrink-0">
+<iframe allowfullscreen="" class="w-full h-full" frameborder="0" src="https://www.youtube.com/embed/UFx8uqTqVpI" title="Apresentação do projeto"></iframe>
+</div>
+<div class="portfolio-project-content p-6 flex flex-col flex-1">
+<h3 class="text-xl font-semibold mb-2">
                   Envio automatizado de relatórios por e-mail
                 </h3>
-                <p class="text-gray-400 mb-4">
+<p class="text-gray-400 mb-4 portfolio-project-description">
                   Automatização do envio de relatórios diários de vendas para os
                   gerentes, com personalização e integração de dados.
                 </p>
-                <div class="flex flex-wrap gap-2 mb-4">
-                  <span
-                    class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs"
-                  >
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs">
                     Python
                   </span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Busca por ofertas de produtos -->
-            <div
-              class="bg-dark-card rounded-lg overflow-hidden card-hover group"
-            >
-              <div class="h-48">
-                <iframe
-                  class="w-full h-full"
-                  src="https://www.youtube.com/embed/MXbGtQ7pkCw"
-                  title="Apresentação do projeto"
-                  frameborder="0"
-                  allowfullscreen
-                ></iframe>
-              </div>
-              <div class="p-6">
-                <h3 class="text-xl font-semibold mb-2">
+</div>
+</div>
+</div>
+<!-- Busca por ofertas de produtos -->
+<div class="bg-dark-card overflow-hidden card-hover group portfolio-project-card rounded-xl h-full flex flex-col">
+<div class="portfolio-project-media aspect-video w-full shrink-0">
+<iframe allowfullscreen="" class="w-full h-full" frameborder="0" src="https://www.youtube.com/embed/MXbGtQ7pkCw" title="Apresentação do projeto"></iframe>
+</div>
+<div class="portfolio-project-content p-6 flex flex-col flex-1">
+<h3 class="text-xl font-semibold mb-2">
                   Busca por ofertas de produtos
                 </h3>
-                <p class="text-gray-400 mb-4">
+<p class="text-gray-400 mb-4 portfolio-project-description">
                   Automação para buscar ofertas no Google Shopping e Buscapé e
                   salvar resultados em arquivo Excel.
                 </p>
-                <div class="flex flex-wrap gap-2 mb-4">
-                  <span
-                    class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs"
-                  >
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs">
                     Python
                   </span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Bot de atendimento no Telegram para petshop -->
-            <div
-              class="bg-dark-card rounded-lg overflow-hidden card-hover group"
-            >
-              <div class="h-48">
-                <iframe
-                  class="w-full h-full"
-                  src="https://www.youtube.com/embed/w0qzQvYquQs"
-                  title="Apresentação do projeto"
-                  frameborder="0"
-                  allowfullscreen
-                ></iframe>
-              </div>
-              <div class="p-6">
-                <h3 class="text-xl font-semibold mb-2">
+</div>
+</div>
+</div>
+<!-- Bot de atendimento no Telegram para petshop -->
+<div class="bg-dark-card overflow-hidden card-hover group portfolio-project-card rounded-xl h-full flex flex-col">
+<div class="portfolio-project-media aspect-video w-full shrink-0">
+<iframe allowfullscreen="" class="w-full h-full" frameborder="0" src="https://www.youtube.com/embed/w0qzQvYquQs" title="Apresentação do projeto"></iframe>
+</div>
+<div class="portfolio-project-content p-6 flex flex-col flex-1">
+<h3 class="text-xl font-semibold mb-2">
                   Bot de atendimento no Telegram para petshop
                 </h3>
-                <p class="text-gray-400 mb-4">
+<p class="text-gray-400 mb-4 portfolio-project-description">
                   Este bot oferece um menu interativo para responder rapidamente
                   às dúvidas mais comuns dos clientes. Caso a dúvida não seja
                   solucionada automaticamente, é possível solicitar atendimento
                   humano.
                 </p>
-                <div class="flex flex-wrap gap-2 mb-4">
-                  <span
-                    class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs"
-                  >
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs">
                     Python
                   </span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Aplicativo desktop de transcrição de áudio -->
-            <div
-              class="bg-dark-card rounded-lg overflow-hidden card-hover group"
-            >
-              <div class="h-48">
-                <iframe
-                  class="w-full h-full"
-                  src="https://www.youtube.com/embed/Pu225GZBOC8"
-                  title="Apresentação do projeto"
-                  frameborder="0"
-                  allowfullscreen
-                ></iframe>
-              </div>
-              <div class="p-6">
-                <h3 class="text-xl font-semibold mb-2">
+</div>
+</div>
+</div>
+<!-- Aplicativo desktop de transcrição de áudio -->
+<div class="bg-dark-card overflow-hidden card-hover group portfolio-project-card rounded-xl h-full flex flex-col">
+<div class="portfolio-project-media aspect-video w-full shrink-0">
+<iframe allowfullscreen="" class="w-full h-full" frameborder="0" src="https://www.youtube.com/embed/Pu225GZBOC8" title="Apresentação do projeto"></iframe>
+</div>
+<div class="portfolio-project-content p-6 flex flex-col flex-1">
+<h3 class="text-xl font-semibold mb-2">
                   Aplicativo desktop de transcrição de áudio
                 </h3>
-                <p class="text-gray-400 mb-4">
+<p class="text-gray-400 mb-4 portfolio-project-description">
                   A aplicação permite selecionar arquivos, escolher modelo e
                   idioma, e realizar a transcrição em segundo plano sem travar a
                   interface. Também gera waveform e organiza automaticamente os
                   resultados.
                 </p>
-                <div class="flex flex-wrap gap-2 mb-4">
-                  <span
-                    class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs"
-                  >
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs">
                     Python
                   </span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Sistema para geração automática de artes personalizadas -->
-            <div
-              class="bg-dark-card rounded-lg overflow-hidden card-hover group"
-            >
-              <div class="h-48">
-                <iframe
-                  class="w-full h-full"
-                  src="https://www.youtube.com/embed/3sNfeeII7Go"
-                  title="Apresentação do projeto"
-                  frameborder="0"
-                  allowfullscreen
-                ></iframe>
-              </div>
-              <div class="p-6">
-                <h3 class="text-xl font-semibold mb-2">
+</div>
+</div>
+</div>
+<!-- Sistema para geração automática de artes personalizadas -->
+<div class="bg-dark-card overflow-hidden card-hover group portfolio-project-card rounded-xl h-full flex flex-col">
+<div class="portfolio-project-media aspect-video w-full shrink-0">
+<iframe allowfullscreen="" class="w-full h-full" frameborder="0" src="https://www.youtube.com/embed/3sNfeeII7Go" title="Apresentação do projeto"></iframe>
+</div>
+<div class="portfolio-project-content p-6 flex flex-col flex-1">
+<h3 class="text-xl font-semibold mb-2">
                   Sistema para geração automática de artes personalizadas
                 </h3>
-                <p class="text-gray-400 mb-4">
+<p class="text-gray-400 mb-4 portfolio-project-description">
                   Sistema para automatizar a criação de artes personalizadas a
                   partir de pedidos da Shopee.
                 </p>
-                <div class="flex flex-wrap gap-2 mb-4">
-                  <span
-                    class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs"
-                  >
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="px-2 py-1 bg-aurora-green/20 text-aurora-green rounded text-xs">
                     Python
                   </span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="py-20 bg-dark-card/30">
-      <div class="container mx-auto px-6">
-        <h2 class="text-4xl font-bold text-center mb-12 gradient-text">
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact Section -->
+<section class="py-20 bg-dark-card/30" id="contact">
+<div class="container mx-auto px-6">
+<h2 class="text-4xl font-bold text-center mb-12 gradient-text">
           Contato
         </h2>
-
-        <div
-          class="max-w-xl mx-auto bg-dark-card p-8 rounded-lg border border-dark-border card-hover text-center"
-        >
-          <p class="text-gray-400 mb-6">
+<div class="max-w-xl mx-auto bg-dark-card p-8 rounded-lg border border-dark-border card-hover text-center">
+<p class="text-gray-400 mb-6">
             Entre em contato para projetos, automações, dashboards ou mentorias.
           </p>
-
-          <div class="flex items-center justify-center gap-4 text-lg">
-            <i class="fas fa-envelope text-aurora-green text-2xl"></i>
-            <a
-              href="mailto:cleanthobeltrao@gmail.com"
-              class="text-aurora-green hover:text-aurora-blue transition font-semibold"
-            >
+<div class="flex items-center justify-center gap-4 text-lg">
+<i class="fas fa-envelope text-aurora-green text-2xl"></i>
+<a class="text-aurora-green hover:text-aurora-blue transition font-semibold" href="mailto:cleanthobeltrao@gmail.com">
               cleanthobeltrao@gmail.com
             </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="py-8 border-t border-dark-border">
-      <div class="container mx-auto px-6 text-center">
-        <div class="mb-4">
-          <a
-            href="https://github.com/cleanthob"
-            class="text-2xl mx-2 hover:text-aurora-green transition"
-            ><i class="fab fa-github"></i
-          ></a>
-          <a
-            href="https://www.linkedin.com/in/cleantho-beltrao/"
-            class="text-2xl mx-2 hover:text-aurora-blue transition"
-            ><i class="fab fa-linkedin"></i
-          ></a>
-        </div>
-        <p class="text-gray-400">
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="py-8 border-t border-dark-border">
+<div class="container mx-auto px-6 text-center">
+<div class="mb-4">
+<a class="text-2xl mx-2 hover:text-aurora-green transition" href="https://github.com/cleanthob"><i class="fab fa-github"></i></a>
+<a class="text-2xl mx-2 hover:text-aurora-blue transition" href="https://www.linkedin.com/in/cleantho-beltrao/"><i class="fab fa-linkedin"></i></a>
+</div>
+<p class="text-gray-400">
           © <span id="year"></span>
 
           Cleantho Beltrão
         </p>
-      </div>
-    </footer>
-
-    <script>
+</div>
+</footer>
+<script>
       const testimonialTrack = document.getElementById("testimonialTrack");
       const testimonialPrev = document.getElementById("testimonialPrev");
       const testimonialNext = document.getElementById("testimonialNext");
@@ -2307,5 +1805,5 @@
         document.getElementById("mobileMenu").classList.toggle("hidden");
       }
     </script>
-  </body>
+</body>
 </html>
